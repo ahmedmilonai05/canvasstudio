@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canvas Studio — Visual Website Builder</title>
+<meta name="description" content="Canvas Studio is a visual website builder with 500 creative templates. Drag, drop, and edit text, photos, colours, and sections without code. Choose one-page or multi-page designs, preview on mobile, and export a complete website ZIP ready to publish anywhere. Beautiful, fast, and easy for beginners, freelancers, and growing businesses. Start free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Serif+Bengali:wght@600;800&family=Hind+Siliguri:wght@400;600;700&family=Baloo+Da+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0e0f14;color:#f2f3f7}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:50;background:rgba(14,15,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid #2c303c}
+.nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+.logo{font-weight:900;font-size:23px}.logo span{background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;color:transparent}
+.nav nav{display:flex;gap:24px;font-weight:700;color:#c9cede}.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}
+.btn.ghost{background:#1e212b;color:#fff;border:1px solid #343947}
+.hero{max-width:1240px;margin:auto;padding:78px 22px 54px;text-align:center}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.04em;margin:16px 0}
+.hero h1 span{background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;color:transparent}
+.hero p{color:#aeb6c9;font-size:20px;max-width:760px;margin:0 auto 28px}
+.pill{display:inline-block;border:1px solid #3b4054;border-radius:999px;padding:7px 14px;color:#d8dcff;font-weight:700;font-size:13px}
+.bar{max-width:1240px;margin:auto;padding:10px 22px 22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input,select,textarea{background:#161821;color:#fff;border:1px solid #343947;border-radius:12px;padding:13px 15px;font:inherit}
+#search{flex:1;min-width:220px}.grid{max-width:1240px;margin:auto;padding:8px 22px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
+.card{border-radius:22px;overflow:hidden;background:#161821;border:1px solid #2c303c;content-visibility:auto;contain-intrinsic-size:420px}
+.thumb{height:230px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.thumb small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.thumb h3{font-size:30px;line-height:1.08;margin:8px 0;letter-spacing:-.02em}
+.thumb p{margin:0;opacity:.92}.mini{display:flex;gap:8px}.mini i{display:block;height:34px;flex:1;border-radius:10px;background:rgba(255,255,255,.28)}
+.meta{padding:16px}.meta b{font-size:17px}.meta p{color:#9aa3b8;margin:5px 0 14px}.row{display:flex;gap:10px}.row button{flex:1}
+section.page{max-width:1240px;margin:auto;padding:54px 22px}h2{font-size:40px;letter-spacing:-.03em}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:80;padding:22px;overflow:auto}
+.modal.open{display:block}.sheet{max-width:980px;margin:24px auto;background:#161821;border:1px solid #343947;border-radius:24px;padding:22px}
+.site{background:#fff;color:#14142b;border-radius:18px;overflow:hidden}.site .shero{padding:64px 34px;color:#fff}.site h1{font-size:48px;margin:10px 0}.site section{padding:38px 34px}
+.editor{display:none;max-width:1240px;margin:auto;padding:26px 22px 70px}.editor.open{display:block}
+.edgrid{display:grid;grid-template-columns:300px 1fr;gap:20px}.panel{background:#161821;border:1px solid #2c303c;border-radius:18px;padding:18px}
+.panel label{display:block;font-weight:700;margin:14px 0 6px}.panel input,.panel select,.panel textarea{width:100%}
+[contenteditable]{outline:2px dashed transparent;border-radius:6px}[contenteditable]:hover,[contenteditable]:focus{outline-color:#a78bfa}
+#htmlPreview{width:100%;height:560px;border:1px solid #343947;border-radius:16px;background:#fff}
+footer{border-top:1px solid #2c303c;color:#9aa3b8;padding:34px 22px;text-align:center}
+@media(max-width:760px){.nav nav{display:none}.edgrid{grid-template-columns:1fr}.site h1{font-size:36px}}
+body.editing .hero,body.editing #templates,body.editing #grid,body.editing #sentinel{display:none}
+</style></head><body>
+<header class="top"><div class="nav"><a class="logo" href="#">Canvas <span>Studio</span></a>
+<nav><a href="#templates">Templates</a><a href="#editor" onclick="event.preventDefault();edit(current.id)">Editor</a><a href="#html">HTML Preview</a></nav>
+<button class="btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Start free</button></div></header>
+
+<div class="hero"><span class="pill">500 creative templates · No code · Export ZIP</span>
+<h1>Your creative <span>workspace</span> for beautiful websites</h1>
+<p>Drag, drop, and edit text, photos, colours, and sections. Choose one-page or multi-page designs, preview on mobile, and export a complete website ready to publish anywhere.</p>
+<button class="btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Browse 500 templates</button>
+<button class="btn ghost" onclick="document.getElementById('html').scrollIntoView({behavior:'smooth'})">HTML Preview</button></div>
+
+<div class="bar" id="templates"><input id="search" placeholder="Search templates… holud, agency, restaurant">
+<select id="cat"></select><select id="mode"><option value="one">One page</option><option value="multi">4–5 pages</option></select>
+<span id="count"></span></div>
+<main class="grid" id="grid"></main><div id="sentinel"></div>
+
+<section class="editor" id="editor"><button class="btn ghost" onclick="backToTemplates()">← Back to templates</button><h2>Edit template</h2>
+<div class="edgrid"><div class="panel">
+<label>Headline</label><textarea id="fHead" rows="3"></textarea>
+<label>Subheading</label><textarea id="fSub" rows="3"></textarea>
+<label>Button text</label><input id="fCta">
+<label>Accent colour</label><input type="color" id="fColor" value="#7c3aed">
+<label>Photo upload</label><input type="file" id="fPhoto" accept="image/*">
+<label>Font</label><select id="fFont"><option>Inter</option><option>Georgia</option><option>'Noto Serif Bengali'</option><option>'Hind Siliguri'</option><option>'Baloo Da 2'</option></select>
+<p><button class="btn" id="downloadBtn">Download website HTML</button></p>
+<p style="color:#9aa3b8">Tip: click any text on the website to edit it directly.</p></div>
+<div class="site" id="canvas"></div></div></section>
+
+<section class="page" id="html"><h2>HTML Preview</h2>
+<p style="color:#aeb6c9">Upload or paste any HTML file — it runs inline like a real website. Scroll, buttons, and scripts work. No publishing needed.</p>
+<p><input type="file" id="htmlFile" accept=".html,text/html"> <button class="btn ghost" id="runHtml">Run preview</button></p>
+<textarea id="htmlCode" rows="7" style="width:100%" placeholder="Paste HTML code here…"></textarea>
+<p></p><iframe id="htmlPreview" sandbox="allow-scripts allow-modals allow-forms"></iframe></section>
+
+<footer>Canvas Studio — visual website builder. 500 templates, creative editor, HTML Preview, export ready to publish.</footer>
+
+<div class="modal" id="modal"><div class="sheet"><div class="row"><button class="btn" id="modalEdit">Edit this template</button><button class="btn ghost" onclick="closeModal()">Close</button></div><p></p><div class="site" id="modalSite"></div></div></div>
+
+<script>
+const cats=["Agency","SaaS","Restaurant","Portfolio","Fitness","E-commerce","Real Estate","Education","Wedding","Travel","Health","Beauty","Photography","Music","Nonprofit","Law","Architecture","Fashion","Technology","Local Business","Finance","Automotive","Sports","Blog","বাংলা ব্যবসা"];
+const names=["NorthPeak","Studio North","Ember","Loopwise","Aurora","Vertex","Bloom","Atlas","Nova","Pixel","Harbor","Summit","Lumen","Craft","Orbit","Willow","Metro","Prime","Echo","Vista"];
+const palettes=[["#2563eb","#06b6d4"],["#7c3aed","#db2777"],["#f59e0b","#ef4444"],["#059669","#84cc16"],["#0f172a","#7c3aed"],["#db2777","#f97316"],["#0891b2","#2563eb"],["#16a34a","#0d9488"],["#9333ea","#2563eb"],["#dc2626","#f59e0b"]];
+const templates=[];
+cats.forEach((cat,ci)=>{for(let i=0;i<20;i++){const n=names[(ci+i)%names.length]+" "+cat;templates.push({id:ci*20+i+1,name:n,cat,head:cat==="বাংলা ব্যবসা"?"মানসম্মত পণ্য, সঠিক দামে":`Beautiful ${cat.toLowerCase()} websites that win customers`,sub:"A creative, editable template with bold colour, premium typography, and sections ready for your content.",pal:palettes[(ci+i)%palettes.length],pages:4+(i%2)})}});
+let shown=24,current=templates[0];
+const grid=document.getElementById('grid'),catSel=document.getElementById('cat');
+catSel.innerHTML='<option value="">All categories (500)</option>'+cats.map(c=>`<option>${c}</option>`).join('');
+function filtered(){const q=document.getElementById('search').value.toLowerCase(),c=catSel.value;return templates.filter(t=>(!c||t.cat===c)&&(!q||(t.name+' '+t.cat+' '+t.head).toLowerCase().includes(q)))}
+function render(){const list=filtered();document.getElementById('count').textContent=`Showing ${Math.min(shown,list.length)} of ${list.length}`;
+grid.innerHTML=list.slice(0,shown).map(t=>`<article class="card"><div class="thumb" style="background:linear-gradient(135deg,${t.pal[0]},${t.pal[1]})"><div><small>${t.cat} · ${document.getElementById('mode').value==='multi'?t.pages+' pages':'One page'}</small><h3>${t.name}</h3><p>${t.head}</p></div><div class="mini"><i></i><i></i><i></i></div></div><div class="meta"><b>${t.name}</b><p>${t.cat} template · fully editable</p><div class="row"><button class="btn ghost" onclick="preview(${t.id})">Preview</button><button class="btn" onclick="edit(${t.id})">Edit template</button></div></div></article>`).join('')}
+document.getElementById('search').oninput=()=>{shown=24;render()};catSel.onchange=()=>{shown=24;render()};document.getElementById('mode').onchange=render;
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&shown<filtered().length){shown+=24;render()}},{rootMargin:'800px'}).observe(document.getElementById('sentinel'));
+function siteHTML(t){return `<div class="shero" style="background:linear-gradient(120deg,${t.pal[0]},${t.pal[1]})"><small>${t.cat}</small><h1 contenteditable="true" id="cHead">${t.head}</h1><p contenteditable="true" id="cSub">${t.sub}</p><p><button class="btn" contenteditable="true" id="cCta">Get started</button></p><img id="cPhoto" style="max-width:100%;border-radius:18px;display:none"></div><section><h2 contenteditable="true">What we offer</h2><div class="grid" style="padding:0"><div class="card" style="background:#f5f3ff;color:#14142b"><h3 contenteditable="true">Creative design</h3><p contenteditable="true">Bold layouts and vibrant colour.</p></div><div class="card" style="background:#fff7ed;color:#14142b"><h3 contenteditable="true">Fast delivery</h3><p contenteditable="true">Launch quickly, publish anywhere.</p></div><div class="card" style="background:#ecfeff;color:#14142b"><h3 contenteditable="true">Full support</h3><p contenteditable="true">Edit every word and photo.</p></div></div></section><section style="background:#f7f5ff"><h2 contenteditable="true">About us</h2><p contenteditable="true">We are a dedicated team that cares about doing things properly — honest pricing, clear communication, and work we are proud to sign.</p></section>`}
+function preview(id){current=templates.find(t=>t.id===id);document.getElementById('modalSite').innerHTML=siteHTML(current);document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modalEdit').onclick=()=>{closeModal();edit(current.id)};
+function edit(id){current=templates.find(t=>t.id===id);const ed=document.getElementById('editor');ed.classList.add('open');document.getElementById('canvas').innerHTML=siteHTML(current);
+fHead.value=current.head;fSub.value=current.sub;fCta.value='Get started';document.body.classList.add('editing');window.scrollTo({top:0,behavior:'instant'});bind()}
+function backToTemplates(){document.body.classList.remove('editing');document.getElementById('templates').scrollIntoView({behavior:'smooth'})}
+function bind(){fHead.oninput=e=>cHead.textContent=e.target.value;fSub.oninput=e=>cSub.textContent=e.target.value;fCta.oninput=e=>cCta.textContent=e.target.value;
+fColor.oninput=e=>{document.querySelector('#canvas .shero').style.background=e.target.value};
+fFont.onchange=e=>{document.getElementById('canvas').style.fontFamily=e.target.value};
+fPhoto.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{cPhoto.src=r.result;cPhoto.style.display='block'};r.readAsDataURL(f)}}
+downloadBtn.onclick=()=>{const html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+current.name+'</title><style>body{font-family:Inter,system-ui,sans-serif;margin:0;color:#14142b}.shero{padding:64px 34px;color:#fff}section{padding:38px 34px}.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;background:#7c3aed;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card{border-radius:20px;padding:26px}body.editing .hero,body.editing #templates,body.editing #grid,body.editing #sentinel{display:none}
+</style></head><body>'+document.getElementById('canvas').innerHTML+'</body></html>';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click()};
+htmlFile.onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{htmlCode.value=t;htmlPreview.srcdoc=t})};
+runHtml.onclick=()=>{htmlPreview.srcdoc=htmlCode.value};
+render();
+</script></body></html>
